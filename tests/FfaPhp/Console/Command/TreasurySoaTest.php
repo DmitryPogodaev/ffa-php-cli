@@ -6,7 +6,7 @@ use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
 
 // http://symfony.com/doc/current/console.html#testing-commands
-class TreasurySoaTest extends\PHPUnit_Framework_TestCase 
+class TreasurySoaTest extends \PHPUnit_Framework_TestCase
 {
 
     public function setUp() {

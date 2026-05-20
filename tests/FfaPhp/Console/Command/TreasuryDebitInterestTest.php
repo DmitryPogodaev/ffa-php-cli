@@ -6,9 +6,8 @@ use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
 
 // http://symfony.com/doc/current/console.html#testing-commands
-class TreasuryDebitInterestTest extends\PHPUnit_Framework_TestCase 
+class TreasuryDebitInterestTest extends \PHPUnit_Framework_TestCase
 {
-
     public function setUp() {
         $application = new Application();
         $application->add(new TreasuryDebitInterest());
@@ -23,9 +22,7 @@ class TreasuryDebitInterestTest extends\PHPUnit_Framework_TestCase
             'command'  => $this->command->getName()
         ));
 
-        // the output of the command in the console
-        //$output = $this->commandTester->getDisplay();
-        //$this->assertContains('Username: Wouter', $output);
+        $this->assertContains('Html body of debit interests', $this->commandTester->getDisplay());
     }
 
     public function testExecuteFormatJson()
@@ -34,23 +31,30 @@ class TreasuryDebitInterestTest extends\PHPUnit_Framework_TestCase
             'command' => $this->command->getName(),
             '--format' => 'json'
         ));
+
+        $this->assertEquals('[]', $this->commandTester->getDisplay());
     }
 
     public function testExecuteFormatJsonDateMonth()
     {
         $this->commandTester->execute(array(
             'command' => $this->command->getName(),
-            '--format' => 'emailIfAny',
-            'date_month' => '2015-01'
+            '--format' => 'json',
+            '--date_month' => '2015-01'
         ));
+
+        $this->assertEquals('[]', $this->commandTester->getDisplay());
     }
 
     public function testExecuteFormatEmailIfAny()
     {
         $this->commandTester->execute(array(
             'command' => $this->command->getName(),
-            '--format' => 'emailIfAny'
+            '--format' => 'emailIfAny',
+            '--date_month' => '2015-01'
         ));
+
+        $this->assertContains('No data for 2015-01', $this->commandTester->getDisplay());
     }
 
     public function testExecuteFormatEmailIfAnyAccountTypeTanyaNotifyPublish()
@@ -58,10 +62,12 @@ class TreasuryDebitInterestTest extends\PHPUnit_Framework_TestCase
         $this->commandTester->execute(array(
             'command' => $this->command->getName(),
             '--format' => 'emailIfAny',
-            'accountType' => 'Tanya',
-            'notifyTracker',
-            'publishToBlog'
+            '--date_month' => '2015-01',
+            '--accountType' => 'Tanya',
+            '--notifyTracker' => true,
+            '--publishToBlog' => true
         ));
-    }
 
+        $this->assertContains('No data for 2015-01', $this->commandTester->getDisplay());
+    }
 }
